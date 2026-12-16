@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molekül-Baukasten · NT 10</title><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+:root{--ink:#1d2b24;--muted:#56645c;--bg:#F4F8F1;--gruen:#3FA34D;--gruen-d:#1E6B3E;--gruen-h:#E3F4DF;--gelb:#E9A91A;--gelb-h:#FCEFD0;--koralle:#E8553D;--koralle-h:#FBE0DA;--blau-h:#DDEFF8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Arial,Helvetica,sans-serif;font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--ink);padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top svg.logo{width:44px;height:44px;flex:none}
+.top h1{font-family:"Arial Black",Arial,sans-serif;font-size:22px;margin:0;line-height:1.1}
+.top small{display:block;color:var(--muted);font-size:13px;font-family:Verdana,Arial,sans-serif}
+.schritte{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.schritt{min-height:44px;min-width:44px;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:4px 14px;font-weight:bold;font-size:15px;cursor:pointer}
+.schritt.akt{background:var(--ink);color:#fff}.schritt.fertig{background:var(--gruen);color:#fff;border-color:var(--gruen-d)}
+.schritt:disabled{opacity:.45;cursor:default}
+main{max-width:1040px;margin:0 auto;padding:18px 16px 60px}
+.karte{background:#fff;border:2px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
+.kkopf{background:var(--gruen-h);border-bottom:2px solid var(--ink);padding:14px 20px}
+.kkopf .nr{font-size:13px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;color:var(--gruen-d)}
+.kkopf h2{font-family:"Arial Black",Arial,sans-serif;font-size:28px;margin:2px 0 4px;line-height:1.1}
+.kkopf p{margin:0;color:var(--muted)}
+.buehne{position:relative;background:#FBFDF8;border-bottom:2px solid var(--ink)}
+.buehne svg{display:block;width:100%;height:auto;max-height:52vh;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.steuer{display:flex;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:2px solid var(--ink);background:#fff}
+.btn{min-height:50px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:8px 18px;font-weight:bold;cursor:pointer}
+.btn.haupt{background:var(--koralle);color:#fff;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn.haupt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.weiter{background:var(--gruen);color:#fff}
+.btn:disabled{opacity:.45}
+.aufgaben{padding:16px 20px 20px;display:grid;gap:14px}
+.aufgabe{border:2px solid var(--ink);border-radius:16px;padding:12px 16px;background:#fff}
+.aufgabe.zu{opacity:.4;pointer-events:none}
+.aufgabe.ok{border-color:var(--gruen-d);background:#f4fbf2}
+.aufgabe .fr{font-weight:bold;margin:0 0 8px;display:flex;gap:10px;align-items:flex-start}
+.aufgabe .fr .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gruen);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:52px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:10px 14px;cursor:pointer;font-size:17px;line-height:1.35}
+.opt.falsch{background:var(--koralle-h);border-color:var(--koralle)}
+.opt.richtig{background:var(--gruen-h);border-color:var(--gruen-d);font-weight:bold}
+.fb{margin:8px 0 0;padding:8px 12px;border-radius:12px;font-size:16px}
+.fb.gut{background:var(--gruen-h)}.fb.schlecht{background:var(--koralle-h)}.fb.loes{background:var(--gelb-h)}
+.fb:empty{display:none}
+.versuche{font-size:13px;color:var(--muted);margin-top:4px}
+.fuss{display:flex;justify-content:flex-end;padding:0 20px 20px}
+.ende{padding:22px;display:grid;gap:14px}
+.ende h2{font-family:"Arial Black",Arial,sans-serif;font-size:32px;margin:0}
+.ende ol{margin:0;padding-left:24px}.ende li{margin:6px 0}
+.auftrag{background:var(--gelb-h);border:2px solid var(--ink);border-radius:16px;padding:12px 16px}
+.hinweis-ip{font-size:13px;color:var(--muted);text-align:center;margin-top:18px}
+.flash{animation:fl .6s ease}@keyframes fl{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media(max-width:640px){.kkopf h2{font-size:23px}.schritte{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.zaehl{font:bold 17px Verdana,Arial,sans-serif}
+.legende{display:flex;gap:16px;flex-wrap:wrap;padding:8px 16px;font-size:14px;color:var(--muted);border-bottom:2px solid var(--ink);background:#fff}
+.legende i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:6px}
+.strich{padding:10px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-bottom:2px solid var(--ink);background:#fbfdf8}
+.strich svg{height:150px;width:auto;max-width:100%}
+.strich p{margin:0;max-width:420px}
+.strich[hidden]{display:none}
+</style></head><body>
+<header class="top"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3FA34D"/><rect x="7" y="7" width="50" height="50" rx="12" fill="#FCEFD0"/><circle cx="21" cy="21" r="8" fill="#fff" stroke="#1d2b24" stroke-width="2.5"/><path d="M17 21h8M21 17v8" stroke="#1d2b24" stroke-width="2.5"/><circle cx="43" cy="21" r="8" fill="#fff" stroke="#1d2b24" stroke-width="2.5"/><path d="M39 21h8M43 17v8" stroke="#1d2b24" stroke-width="2.5"/><circle cx="21" cy="43" r="8" fill="#fff" stroke="#1d2b24" stroke-width="2.5"/><path d="M17 43h8M21 39v8" stroke="#1d2b24" stroke-width="2.5"/><circle cx="43" cy="43" r="8" fill="#fff" stroke="#1d2b24" stroke-width="2.5"/><path d="M39 43h8M43 39v8" stroke="#1d2b24" stroke-width="2.5"/><circle cx="32" cy="32" r="3.6" fill="#E9A91A" stroke="#1d2b24" stroke-width="1.5"/><circle cx="32" cy="13" r="3.6" fill="#E9A91A" stroke="#1d2b24" stroke-width="1.5"/><circle cx="13" cy="32" r="3.6" fill="#E9A91A" stroke="#1d2b24" stroke-width="1.5"/><circle cx="51" cy="32" r="3.6" fill="#E9A91A" stroke="#1d2b24" stroke-width="1.5"/><circle cx="32" cy="51" r="3.6" fill="#E9A91A" stroke="#1d2b24" stroke-width="1.5"/></svg><div><h1>Molekül-Baukasten</h1><small>NT 10 · Elektronenpaarbindung · zu zweit</small></div><nav class="schritte" aria-label="Moleküle"></nav></header>
+<main></main>
+<p class="hinweis-ip">Modell: Es sind nur die Valenzelektronen gezeichnet. Die Lage der Atome ist vereinfacht.</p>
+<script>
+const MOL=[{"titel": "H₂O", "formel": "H2O", "kurz": "Wasser", "intro": "Ein Sauerstoff-Atom und zwei Wasserstoff-Atome. Rote Punkte sind einzelne Elektronen, gelbe Paare sind schon fertige Paare.", "atome": [{"s": "O", "x": 270, "y": 150, "ziel": 8}, {"s": "H", "x": 440, "y": 150, "ziel": 2}, {"s": "H", "x": 270, "y": 320, "ziel": 2}], "nachbarn": [[0, 1], [0, 2]], "einzel": [[0, 0], [0, 90], [1, 180], [2, 270]], "paare": [[0, 180], [0, 270]], "frage": {"frage": "Wie viele freie Elektronenpaare hat das Sauerstoff-Atom im Wasser-Molekül?", "optionen": [["0", false, "Schau noch einmal auf das O: Zwei Paare gehören nur ihm und liegen nicht zwischen zwei Atomen."], ["1", false, "Zähl die Paare am O, die nicht zu einem H zeigen. Es sind mehr als eins."], ["2", true, "Richtig. 2 freie Paare und 2 gemeinsame Paare: zusammen 8 Elektronen."], ["4", false, "4 Paare sind es insgesamt. Davon sind 2 gemeinsame Paare mit den H-Atomen."]]}}, {"titel": "NH₃", "formel": "NH3", "kurz": "Ammoniak", "intro": "Ein Stickstoff-Atom hat 5 Valenzelektronen. Wie viele H-Atome kann es binden?", "atome": [{"s": "N", "x": 300, "y": 150, "ziel": 8}, {"s": "H", "x": 470, "y": 150, "ziel": 2}, {"s": "H", "x": 130, "y": 150, "ziel": 2}, {"s": "H", "x": 300, "y": 320, "ziel": 2}], "nachbarn": [[0, 1], [0, 2], [0, 3]], "einzel": [[0, 0], [0, 180], [0, 90], [1, 180], [2, 0], [3, 270]], "paare": [[0, 270]], "frage": {"frage": "Wie viele Elektronen zählt das Stickstoff-Atom jetzt um sich herum?", "optionen": [["5", false, "5 hatte es am Anfang. Die gemeinsamen Paare zählen jetzt voll mit."], ["6", false, "Die 3 gemeinsamen Paare sind 6 Elektronen. Das freie Paar fehlt noch."], ["8", true, "Richtig. 3 gemeinsame Paare (6) und 1 freies Paar (2): 8 Elektronen wie beim Neon."], ["11", false, "Jedes gemeinsame Paar zählt nur einmal mit, nicht doppelt."]]}}, {"titel": "CH₄", "formel": "CH4", "kurz": "Methan", "intro": "Ein Kohlenstoff-Atom und vier Wasserstoff-Atome. Methan ist der Hauptbestandteil von Erdgas.", "atome": [{"s": "C", "x": 300, "y": 190, "ziel": 8}, {"s": "H", "x": 470, "y": 190, "ziel": 2}, {"s": "H", "x": 130, "y": 190, "ziel": 2}, {"s": "H", "x": 300, "y": 350, "ziel": 2}, {"s": "H", "x": 300, "y": 40, "ziel": 2}], "nachbarn": [[0, 1], [0, 2], [0, 3], [0, 4]], "einzel": [[0, 0], [0, 180], [0, 90], [0, 270], [1, 180], [2, 0], [3, 270], [4, 90]], "paare": [], "frage": {"frage": "Warum bindet ein Kohlenstoff-Atom genau 4 Wasserstoff-Atome?", "optionen": [["Es hat 4 Valenzelektronen und braucht 4 weitere für 8.", true, "Richtig. Mit 4 gemeinsamen Paaren hat C 8 Elektronen."], ["Die H-Atome geben ihm ihre Elektronen ganz ab.", false, "Abgeben und aufnehmen ist die Ionenbindung. Hier werden Paare geteilt."], ["Mehr H-Atome passen nicht um das C herum.", false, "Es liegt nicht am Platz, sondern an den Elektronen: C braucht noch genau 4."]]}}, {"titel": "O₂", "formel": "O2", "kurz": "Sauerstoff", "intro": "Zwei Sauerstoff-Atome mit je 6 Valenzelektronen. Reicht ein gemeinsames Paar?", "atome": [{"s": "O", "x": 210, "y": 190, "ziel": 8}, {"s": "O", "x": 390, "y": 190, "ziel": 8}], "nachbarn": [[0, 1]], "einzel": [[0, 335], [0, 25], [1, 205], [1, 155]], "paare": [[0, 270], [0, 90], [1, 270], [1, 90]], "frage": {"frage": "Wie viele gemeinsame Elektronenpaare haben die beiden Sauerstoff-Atome?", "optionen": [["1", false, "Mit einem Paar hätte jedes O erst 7 Elektronen. Es braucht noch eins."], ["2", true, "Richtig. Zwei gemeinsame Paare heißen Doppelbindung: O=O."], ["3", false, "Drei Paare hat Stickstoff (N₂). Sauerstoff braucht nur 2."]]}}], MERK=["Nichtmetallatome teilen sich Elektronen. Ein gemeinsames Elektronenpaar hält zwei Atome zusammen.", "Jedes Atom zählt die gemeinsamen Elektronen mit. So erreicht es 8 Elektronen (Wasserstoff: 2) wie ein Edelgas.", "Paare, die nur zu einem Atom gehören, heißen freie Elektronenpaare.", "In der Strichschreibweise steht ein Strich für ein Elektronenpaar. Zwei Striche zwischen zwei Atomen sind eine Doppelbindung."], STRICH={"H2O": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 260\" role=\"img\" aria-label=\"H2O in Strichschreibweise\"><line x1=\"96.0\" y1=\"70.0\" x2=\"164.0\" y2=\"70.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"70.0\" y1=\"96.0\" x2=\"70.0\" y2=\"164.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"59.0\" y1=\"38.0\" x2=\"81.0\" y2=\"38.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"81.0\" x2=\"36.0\" y2=\"59.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"70.0\" y=\"84.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">O<\/text><text x=\"190.0\" y=\"84.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">H<\/text><text x=\"70.0\" y=\"204.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">H<\/text><\/svg>", "NH3": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 260\" role=\"img\" aria-label=\"NH3 in Strichschreibweise\"><line x1=\"216.0\" y1=\"70.0\" x2=\"284.0\" y2=\"70.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"70.0\" x2=\"96.0\" y2=\"70.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"96.0\" x2=\"190.0\" y2=\"164.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"179.0\" y1=\"38.0\" x2=\"201.0\" y2=\"38.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"190.0\" y=\"84.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">N<\/text><text x=\"310.0\" y=\"84.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">H<\/text><text x=\"70.0\" y=\"84.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">H<\/text><text x=\"190.0\" y=\"204.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">H<\/text><\/svg>", "CH4": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 380\" role=\"img\" aria-label=\"CH4 in Strichschreibweise\"><line x1=\"216.0\" y1=\"190.0\" x2=\"284.0\" y2=\"190.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"164.0\" y1=\"190.0\" x2=\"96.0\" y2=\"190.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"216.0\" x2=\"190.0\" y2=\"284.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"164.0\" x2=\"190.0\" y2=\"96.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"190.0\" y=\"204.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">C<\/text><text x=\"310.0\" y=\"204.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">H<\/text><text x=\"70.0\" y=\"204.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">H<\/text><text x=\"190.0\" y=\"324.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">H<\/text><text x=\"190.0\" y=\"84.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">H<\/text><\/svg>", "O2": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 140\" role=\"img\" aria-label=\"O2 in Strichschreibweise\"><line x1=\"96.0\" y1=\"64.5\" x2=\"164.0\" y2=\"64.5\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"96.0\" y1=\"75.5\" x2=\"164.0\" y2=\"75.5\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"81.0\" y1=\"102.0\" x2=\"59.0\" y2=\"102.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"59.0\" y1=\"38.0\" x2=\"81.0\" y2=\"38.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"201.0\" y1=\"102.0\" x2=\"179.0\" y2=\"102.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"179.0\" y1=\"38.0\" x2=\"201.0\" y2=\"38.0\" stroke=\"#1d2b24\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"70.0\" y=\"84.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">O<\/text><text x=\"190.0\" y=\"84.4\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"bold\" font-size=\"40\" fill=\"#1d2b24\">O<\/text><\/svg>"};
+const KEY='bindung-epb-baukasten-v1', NS='http://www.w3.org/2000/svg';
+let zustand={s:0,fertig:[]};try{const z=JSON.parse(localStorage.getItem(KEY));if(z&&Array.isArray(z.fertig))zustand=z;}catch(e){}
+function speichern(){try{localStorage.setItem(KEY,JSON.stringify(zustand));}catch(e){}}
+const $=s=>document.querySelector(s);
+function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function sv(tag,at){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);return e;}
+const R_E=54;
+function pos(a,w,r){const rad=w*Math.PI/180;const rx=r+(a.s.length>1?10:0);return [a.x+rx*Math.cos(rad),a.y+r*Math.sin(rad)];}
+function elektron(g,x,y,farbe,r){g.appendChild(sv('circle',{cx:x,cy:y,r:r,fill:farbe,stroke:'#1d2b24','stroke-width':2}));g.appendChild(sv('line',{x1:x-r*.5,y1:y,x2:x+r*.5,y2:y,stroke:'#1d2b24','stroke-width':2.2}));}
+function paar(g,x,y,w,farbe){const q=(w+90)*Math.PI/180;[-1,1].forEach(s=>elektron(g,x+s*9*Math.cos(q),y+s*9*Math.sin(q),farbe,8));}
+
+function zeigeStation(i){
+  if(i>=MOL.length)return zeigeEnde();
+  zustand.s=i;speichern();leiste();
+  const M=MOL[i];
+  let einzel=M.einzel.map((e,k)=>({id:k,a:e[0],w:e[1]}));let bind={};let wahl=null;let fehler=0;let fertigBau=false;
+  const main=$('main');main.innerHTML='';
+  const k=h('section','karte');main.appendChild(k);
+  const kk=h('div','kkopf');kk.appendChild(h('div','nr','Molekül '+(i+1)+' von '+MOL.length));kk.appendChild(h('h2',null,M.titel+' · '+M.kurz));kk.appendChild(h('p',null,M.intro));k.appendChild(kk);
+  const leg=h('div','legende');leg.innerHTML='<span><i style="background:#E8553D"></i>einzelnes Elektron: antippen</span><span><i style="background:#E9A91A"></i>Elektronenpaar</span><span>Zahl am Atom: Elektronen um das Atom</span>';k.appendChild(leg);
+  const b=h('div','buehne');k.appendChild(b);
+  const svg=sv('svg',{viewBox:'0 0 600 400',role:'img','aria-label':'Baukasten '+M.kurz});b.appendChild(svg);
+  const auftrag=h('div','aufgaben');k.appendChild(auftrag);
+  const a1=h('div','aufgabe');a1.innerHTML='<p class="fr"><span class="n">1</span><span>Bilde gemeinsame Elektronenpaare: Tippe ein rotes Elektron an und dann ein rotes Elektron am Nachbaratom. Bis jedes Atom eine volle Schale hat.</span></p>';
+  const fb1=h('p','fb');a1.appendChild(fb1);const vs=h('p','versuche');a1.appendChild(vs);auftrag.appendChild(a1);
+  const strich=h('div','strich');strich.hidden=true;k.insertBefore(strich,auftrag);
+  const a2=h('div','aufgabe zu');auftrag.appendChild(a2);
+  const fuss=h('div','fuss');const weiter=h('button','btn weiter',i<MOL.length-1?'Nächstes Molekül':'Zum Abschluss');weiter.type='button';weiter.disabled=true;weiter.onclick=()=>{if(!zustand.fertig.includes(i))zustand.fertig.push(i);zeigeStation(i+1);};
+  const neu=h('button','btn','Nochmal');neu.type='button';neu.onclick=()=>zeigeStation(i);fuss.appendChild(neu);fuss.appendChild(weiter);fuss.style.gap='10px';k.appendChild(fuss);
+
+  function zahl(ai){const a=M.atome[ai];let n=einzel.filter(e=>e.a===ai).length+2*M.paare.filter(p=>p[0]===ai).length;for(const key in bind){const [x,y]=key.split('-').map(Number);if(x===ai||y===ai)n+=2*bind[key];}return n;}
+  function male(){
+    svg.innerHTML='';
+    for(const key in bind){const [x,y]=key.split('-').map(Number);const A=M.atome[x],B=M.atome[y];const n=bind[key];const w=Math.atan2(B.y-A.y,B.x-A.x)*180/Math.PI;const q=(w+90)*Math.PI/180;
+      for(let j=0;j<n;j++){const o=(j-(n-1)/2)*26;const mx=(A.x+B.x)/2+o*Math.cos(q),my=(A.y+B.y)/2+o*Math.sin(q);
+        const g=sv('g',{});g.appendChild(sv('ellipse',{cx:mx,cy:my,rx:26,ry:14,transform:'rotate('+w+' '+mx+' '+my+')',fill:'#FBE0DA',stroke:'#E8553D','stroke-width':2}));paar(g,mx,my,w+90,'#E9A91A');svg.appendChild(g);}}
+    M.atome.forEach((a,ai)=>{const g=sv('g',{});g.appendChild(sv('circle',{cx:a.x,cy:a.y,r:34,fill:'#E3F4DF',stroke:'#1d2b24','stroke-width':3}));
+      const t=sv('text',{x:a.x,y:a.y+12,'text-anchor':'middle','font-family':'Arial,sans-serif','font-weight':'bold','font-size':34,fill:'#1d2b24'});t.textContent=a.s;g.appendChild(t);
+      const z=zahl(ai),voll=z===a.ziel;const bx=a.x+40,by=a.y-46;g.appendChild(sv('rect',{x:bx-4,y:by-18,width:56,height:26,rx:13,fill:voll?'#3FA34D':'#fff',stroke:'#1d2b24','stroke-width':2}));
+      const tz=sv('text',{x:bx+24,y:by+1,'text-anchor':'middle',class:'zaehl',fill:voll?'#fff':'#1d2b24'});tz.textContent=z+'/'+a.ziel;g.appendChild(tz);svg.appendChild(g);});
+    M.paare.forEach(p=>{const a=M.atome[p[0]];const [x,y]=pos(a,p[1],R_E);const g=sv('g',{});paar(g,x,y,p[1],'#E9A91A');svg.appendChild(g);});
+    einzel.forEach(e=>{const a=M.atome[e.a];const [x,y]=pos(a,e.w,R_E);const g=sv('g',{class:'tap',style:'cursor:pointer'});
+      if(wahl===e.id)g.appendChild(sv('circle',{cx:x,cy:y,r:20,fill:'none',stroke:'#E9A91A','stroke-width':5}));
+      g.appendChild(sv('circle',{cx:x,cy:y,r:24,fill:'transparent'}));elektron(g,x,y,'#E8553D',11);
+      if(!fertigBau)g.addEventListener('click',ev=>{ev.stopPropagation();tippe(e.id);});svg.appendChild(g);});
+  }
+  function nachbar(x,y){return M.nachbarn.some(n=>(n[0]===x&&n[1]===y)||(n[0]===y&&n[1]===x));}
+  function verbinde(e1,e2){const x=Math.min(e1.a,e2.a),y=Math.max(e1.a,e2.a);bind[x+'-'+y]=(bind[x+'-'+y]||0)+1;einzel=einzel.filter(e=>e.id!==e1.id&&e.id!==e2.id);}
+  function falsch(t){fehler++;wahl=null;fb1.className='fb schlecht';fb1.textContent=t;vs.textContent='Fehlversuche: '+fehler+' von 3';
+    if(fehler>=3){loese();fb1.className='fb loes';fb1.textContent='Hier ist die Lösung. Schau genau hin: Jedes gemeinsame Paar liegt zwischen zwei Nachbaratomen, ein Elektron kommt von jedem Atom.';}male();}
+  function loese(){while(einzel.length){const e1=einzel[0];const e2=einzel.find(e=>e.a!==e1.a&&nachbar(e.a,e1.a));if(!e2)break;verbinde(e1,e2);}fertig1();}
+  function tippe(id){
+    if(wahl===null){wahl=id;fb1.textContent='';male();return;}
+    if(wahl===id){wahl=null;male();return;}
+    const e1=einzel.find(e=>e.id===wahl),e2=einzel.find(e=>e.id===id);
+    if(e1.a===e2.a)return falsch('Beide Elektronen gehören zum selben Atom. Ein gemeinsames Paar entsteht zwischen zwei verschiedenen Atomen.');
+    if(!nachbar(e1.a,e2.a))return falsch('Diese beiden Atome sind im Molekül keine Nachbarn. Verbinde jedes H mit dem Atom in der Mitte.');
+    verbinde(e1,e2);wahl=null;fb1.className='fb gut';fb1.textContent='Gemeinsames Paar gebildet. Beide Atome zählen diese 2 Elektronen jetzt mit.';
+    if(!einzel.length)fertig1();else male();
+  }
+  function fertig1(){fertigBau=true;male();a1.classList.add('ok');
+    if(fehler<3){fb1.className='fb gut';fb1.textContent='Geschafft: Jedes Atom hat eine volle Schale.'+(M.formel==='O2'?' Die beiden O-Atome teilen sich zwei Paare: eine Doppelbindung.':'');}
+    strich.hidden=false;strich.innerHTML=STRICH[M.formel]+'<p><b>Strichschreibweise:</b> Jeder Strich steht für ein Elektronenpaar. Striche zwischen zwei Atomen sind gemeinsame Paare, Striche außen sind freie Paare.</p>';
+    frage();}
+  function frage(){a2.classList.remove('zu');const F=M.frage;let f2=0;a2.innerHTML='';const p=h('p','fr');p.innerHTML='<span class="n">2</span><span></span>';p.lastChild.textContent=F.frage;a2.appendChild(p);
+    const o=h('div','opts');a2.appendChild(o);const fb=h('p','fb');a2.appendChild(fb);const v=h('p','versuche');a2.appendChild(v);
+    F.optionen.forEach(op=>{const bt=h('button','opt',op[0]);bt.type='button';o.appendChild(bt);bt.onclick=()=>{if(a2.classList.contains('ok'))return;
+      if(op[1]){bt.classList.add('richtig');fb.className='fb gut';fb.textContent=op[2];a2.classList.add('ok');weiter.disabled=false;}
+      else{bt.classList.add('falsch');bt.disabled=true;f2++;fb.className='fb schlecht';fb.textContent=op[2];v.textContent='Fehlversuche: '+f2+' von 3';
+        if(f2>=3){const r=[...o.children].find((x,j)=>F.optionen[j][1]);r.classList.add('richtig');fb.className='fb loes';fb.textContent='Lösung: '+F.optionen.find(x=>x[1])[2].replace(/^Richtig\.\s*/,'');a2.classList.add('ok');weiter.disabled=false;}}};});
+    a2.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  male();
+}
+function zeigeEnde(){
+  const main=$('main');main.innerHTML='';const k=h('section','karte');main.appendChild(k);
+  const e=h('div','ende');k.appendChild(e);e.appendChild(h('h2',null,'Geschafft!'));e.appendChild(h('p',null,'Das habt ihr im Baukasten herausgefunden:'));
+  const ol=h('ol');MERK.forEach(m=>ol.appendChild(h('li',null,m)));e.appendChild(ol);
+  const a=h('div','auftrag');a.innerHTML='<b>Jetzt schriftlich:</b> Arbeitsblatt, Aufgabe 2 und 3. Fertig? Dann Aufgabe 4 und die Nuss.';e.appendChild(a);
+  const r=h('button','btn','Baukasten nochmal von vorn');r.type='button';r.onclick=()=>{zustand={s:0,fertig:[]};speichern();zeigeStation(0);};e.appendChild(r);
+  zustand.s=MOL.length;speichern();leiste();
+}
+function leiste(){const l=$('.schritte');l.innerHTML='';MOL.forEach((m,i)=>{const b=h('button','schritt',m.titel);b.type='button';
+  if(zustand.fertig.includes(i))b.classList.add('fertig');if(i===zustand.s)b.classList.add('akt');
+  b.disabled=!(zustand.fertig.includes(i)||i===zustand.s||zustand.fertig.includes(i-1));b.onclick=()=>zeigeStation(i);l.appendChild(b);});}
+zeigeStation(Math.min(zustand.s,MOL.length));
+</script>
+</body></html>
