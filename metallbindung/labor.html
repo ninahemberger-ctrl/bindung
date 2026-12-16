@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metall-Labor · NT 10</title><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+:root{--ink:#1d2b24;--muted:#56645c;--bg:#F4F8F1;--gruen:#3FA34D;--gruen-d:#1E6B3E;--gruen-h:#E3F4DF;--gelb:#E9A91A;--gelb-h:#FCEFD0;--koralle:#E8553D;--koralle-h:#FBE0DA;--blau-h:#DDEFF8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Arial,Helvetica,sans-serif;font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--ink);padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top svg.logo{width:44px;height:44px;flex:none}
+.top h1{font-family:"Arial Black",Arial,sans-serif;font-size:22px;margin:0;line-height:1.1}
+.top small{display:block;color:var(--muted);font-size:13px;font-family:Verdana,Arial,sans-serif}
+.schritte{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.schritt{min-height:44px;min-width:44px;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:4px 14px;font-weight:bold;font-size:15px;cursor:pointer}
+.schritt.akt{background:var(--ink);color:#fff}.schritt.fertig{background:var(--gruen);color:#fff;border-color:var(--gruen-d)}
+.schritt:disabled{opacity:.45;cursor:default}
+main{max-width:1040px;margin:0 auto;padding:18px 16px 60px}
+.karte{background:#fff;border:2px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
+.kkopf{background:var(--gruen-h);border-bottom:2px solid var(--ink);padding:14px 20px}
+.kkopf .nr{font-size:13px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;color:var(--gruen-d)}
+.kkopf h2{font-family:"Arial Black",Arial,sans-serif;font-size:28px;margin:2px 0 4px;line-height:1.1}
+.kkopf p{margin:0;color:var(--muted)}
+.buehne{position:relative;background:#FBFDF8;border-bottom:2px solid var(--ink)}
+.buehne svg{display:block;width:100%;height:auto;max-height:52vh;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.steuer{display:flex;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:2px solid var(--ink);background:#fff}
+.btn{min-height:50px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:8px 18px;font-weight:bold;cursor:pointer}
+.btn.haupt{background:var(--koralle);color:#fff;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn.haupt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.weiter{background:var(--gruen);color:#fff}
+.btn:disabled{opacity:.45}
+.aufgaben{padding:16px 20px 20px;display:grid;gap:14px}
+.aufgabe{border:2px solid var(--ink);border-radius:16px;padding:12px 16px;background:#fff}
+.aufgabe.zu{opacity:.4;pointer-events:none}
+.aufgabe.ok{border-color:var(--gruen-d);background:#f4fbf2}
+.aufgabe .fr{font-weight:bold;margin:0 0 8px;display:flex;gap:10px;align-items:flex-start}
+.aufgabe .fr .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gruen);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:52px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:10px 14px;cursor:pointer;font-size:17px;line-height:1.35}
+.opt.falsch{background:var(--koralle-h);border-color:var(--koralle)}
+.opt.richtig{background:var(--gruen-h);border-color:var(--gruen-d);font-weight:bold}
+.fb{margin:8px 0 0;padding:8px 12px;border-radius:12px;font-size:16px}
+.fb.gut{background:var(--gruen-h)}.fb.schlecht{background:var(--koralle-h)}.fb.loes{background:var(--gelb-h)}
+.fb:empty{display:none}
+.versuche{font-size:13px;color:var(--muted);margin-top:4px}
+.fuss{display:flex;justify-content:flex-end;padding:0 20px 20px}
+.ende{padding:22px;display:grid;gap:14px}
+.ende h2{font-family:"Arial Black",Arial,sans-serif;font-size:32px;margin:0}
+.ende ol{margin:0;padding-left:24px}.ende li{margin:6px 0}
+.auftrag{background:var(--gelb-h);border:2px solid var(--ink);border-radius:16px;padding:12px 16px}
+.hinweis-ip{font-size:13px;color:var(--muted);text-align:center;margin-top:18px}
+.flash{animation:fl .6s ease}@keyframes fl{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media(max-width:640px){.kkopf h2{font-size:23px}.schritte{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header class="top"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3FA34D"/><rect x="7" y="7" width="50" height="50" rx="12" fill="#FCEFD0"/><circle cx="21" cy="21" r="8" fill="#fff" stroke="#1d2b24" stroke-width="2.5"/><path d="M17 21h8M21 17v8" stroke="#1d2b24" stroke-width="2.5"/><circle cx="43" cy="21" r="8" fill="#fff" stroke="#1d2b24" stroke-width="2.5"/><path d="M39 21h8M43 17v8" stroke="#1d2b24" stroke-width="2.5"/><circle cx="21" cy="43" r="8" fill="#fff" stroke="#1d2b24" stroke-width="2.5"/><path d="M17 43h8M21 39v8" stroke="#1d2b24" stroke-width="2.5"/><circle cx="43" cy="43" r="8" fill="#fff" stroke="#1d2b24" stroke-width="2.5"/><path d="M39 43h8M43 39v8" stroke="#1d2b24" stroke-width="2.5"/><circle cx="32" cy="32" r="3.6" fill="#E9A91A" stroke="#1d2b24" stroke-width="1.5"/><circle cx="32" cy="13" r="3.6" fill="#E9A91A" stroke="#1d2b24" stroke-width="1.5"/><circle cx="13" cy="32" r="3.6" fill="#E9A91A" stroke="#1d2b24" stroke-width="1.5"/><circle cx="51" cy="32" r="3.6" fill="#E9A91A" stroke="#1d2b24" stroke-width="1.5"/><circle cx="32" cy="51" r="3.6" fill="#E9A91A" stroke="#1d2b24" stroke-width="1.5"/></svg><div><h1>Metall-Labor</h1><small>NT 10 · Metallbindung · zu zweit</small></div><nav class="schritte" aria-label="Stationen"></nav></header>
+<main></main>
+<p class="hinweis-ip">Modell: Atomrümpfe und Elektronen sind stark vergrößert und vereinfacht gezeichnet.</p>
+<script>
+const ST=[{"titel": "Aufbau", "kurz": "Woraus besteht ein Metall?", "intro": "So sieht Magnesium im Modell aus. Die großen Kreise bewegen sich nicht vom Fleck, die kleinen gelben Punkte schon.", "buehne": "aufbau", "aufgaben": [{"typ": "tipp", "ziel": "rumpf", "frage": "Tippe auf einen Atomrumpf.", "ok": "Genau. Ein Atomrumpf ist ein Magnesium-Atom ohne seine 2 Valenzelektronen.", "falsch": {"el": "Das ist ein Elektron. Gesucht ist einer der großen Kreise.", "gas": "Da ist nur Elektronengas. Tippe auf einen der großen Kreise."}}, {"typ": "tipp", "ziel": "el", "frage": "Tippe auf ein frei bewegliches Elektron. Es hält nicht still!", "ok": "Erwischt! Dieses Elektron gehört keinem Atom fest. Es bewegt sich durch das ganze Metall.", "falsch": {"rumpf": "Das ist ein Atomrumpf. Gesucht ist ein kleiner gelber Punkt.", "gas": "Knapp daneben. Tippe direkt auf einen gelben Punkt."}}, {"typ": "mc", "frage": "Warum ist ein Magnesium-Atomrumpf positiv geladen?", "optionen": [["Im Kern sind 12 Protonen, in der Hülle aber nur noch 10 Elektronen.", true, "Richtig: 12 positive gegen 10 negative Ladungen ergibt 2+."], ["Er hat Protonen dazubekommen.", false, "Die Zahl der Protonen im Kern ändert sich nicht. Was hat das Atom abgegeben?"], ["Metalle sind von Natur aus positiv.", false, "Ein Metallatom ist zuerst neutral. Erst wenn es Elektronen abgibt, wird es positiv."]]}, {"typ": "mc", "frage": "Was hält das Metall zusammen?", "optionen": [["Die positiven Atomrümpfe und die negativen Elektronen ziehen sich an.", true, "Genau. Diese Anziehung heißt elektrostatische Anziehung. Das ist die Metallbindung."], ["Die Atomrümpfe ziehen sich gegenseitig an.", false, "Alle Atomrümpfe sind positiv, gleiche Ladungen stoßen sich ab. Was liegt dazwischen?"], ["Je zwei Atome teilen sich ein festes Elektronenpaar.", false, "Das gibt es bei der Elektronenpaarbindung, Thema der nächsten Stunde. Im Metall gehören die Elektronen allen."]]}]}, {"titel": "Strom", "kurz": "Warum leitet Metall?", "intro": "Ein Stück Draht aus Metall liegt zwischen Minuspol und Pluspol einer Batterie.", "buehne": "strom", "aufgaben": [{"typ": "aktion", "knopf": "Spannung anlegen", "frage": "Tippe auf „Spannung anlegen“. Beobachte Elektronen und Atomrümpfe."}, {"typ": "mc", "frage": "Was wandert durch den Draht, wenn Strom fließt?", "optionen": [["Die freien Elektronen", true, "Genau. Weil Metalle frei bewegliche Elektronen haben, leiten sie Strom."], ["Die Atomrümpfe", false, "Schau genau hin: Die Atomrümpfe bleiben an ihrem Platz."], ["Ganze Metallatome", false, "Die Atome bleiben im Gitter. Nur etwas sehr Kleines wandert."]]}, {"typ": "mc", "frage": "In welche Richtung wandern die Elektronen?", "optionen": [["Zum Pluspol", true, "Richtig: Die negativen Elektronen werden vom Pluspol angezogen."], ["Zum Minuspol", false, "Gleiche Ladungen stoßen sich ab. Wohin zieht es ein negatives Elektron?"]]}]}, {"titel": "Hammer", "kurz": "Metall gegen Salz", "intro": "Ein Hammerschlag verschiebt die obere Schicht. Oben ist Magnesium, unten ein Salzkristall aus Natrium- und Chlorid-Ionen.", "buehne": "hammer", "aufgaben": [{"typ": "aktion", "knopf": "Hammerschlag", "frage": "Tippe auf „Hammerschlag“ und vergleiche Metall und Salz."}, {"typ": "mc", "frage": "Warum zerbricht der Salzkristall, das Metall aber nicht?", "optionen": [["Im Salz liegen nach dem Verschieben gleiche Ladungen übereinander und stoßen sich ab. Im Metall hält das Elektronengas weiter alles zusammen.", true, "Genau. Darum lassen sich Metalle biegen und hämmern, Salze zerspringen."], ["Metall ist einfach härter als Salz.", false, "Magnesium und Steinsalz sind ungefähr gleich hart. Härte erklärt es also nicht. Schau, welche Ladungen im Salz nach dem Schlag übereinander liegen."], ["Im Metall gibt es keine Ladungen.", false, "Doch: positive Atomrümpfe und negative Elektronen. Sie sind nur anders verteilt."]]}]}, {"titel": "Wärme", "kurz": "Warum wird der Griff heiß?", "intro": "Ein Metallstab wird am linken Ende erhitzt. Rechts misst ein Thermometer.", "buehne": "waerme", "aufgaben": [{"typ": "aktion", "knopf": "Erwärmen", "frage": "Tippe auf „Erwärmen“. Achte auf die Elektronen."}, {"typ": "mc", "frage": "Ein Metalllöffel steckt in heißem Tee. Warum wird der Griff schnell warm?", "optionen": [["Die beweglichen Elektronen nehmen die Energie auf und geben sie schnell weiter.", true, "Richtig. Deshalb sind Metalle gute Wärmeleiter."], ["Die Atomrümpfe wandern zum Griff.", false, "Die Atomrümpfe zittern nur an ihrem Platz. Wer kann sich durch das ganze Metall bewegen?"], ["Der Tee kriecht im Löffel nach oben.", false, "Der Tee bleibt in der Tasse. Weitergegeben wird nur Energie."]]}]}], MERK=["Metallatome geben ihre Valenzelektronen ab. Übrig bleiben positiv geladene Atomrümpfe.", "Die abgegebenen Elektronen bewegen sich frei: das Elektronengas.", "Atomrümpfe und Elektronen ziehen sich an. Das ist die Metallbindung.", "Freie Elektronen machen Metalle zu guten Leitern für Strom und Wärme. Das Elektronengas macht sie verformbar."];
+const KEY='bindung-metall-labor-v1';
+const NS='http://www.w3.org/2000/svg';
+let zustand={s:0,fertig:[]};try{const z=JSON.parse(localStorage.getItem(KEY));if(z&&Array.isArray(z.fertig))zustand=z;}catch(e){}
+const speichern=()=>{try{localStorage.setItem(KEY,JSON.stringify(zustand))}catch(e){}};
+const $=s=>document.querySelector(s);
+const el=(tag,attr,par)=>{const e=document.createElementNS(NS,tag);for(const k in attr)e.setAttribute(k,attr[k]);if(par)par.appendChild(e);return e;};
+const h=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let sims=[];let raf=null;let letzte=0;
+function loop(t){const dt=Math.min(.05,(t-(letzte||t))/1000);letzte=t;sims.forEach(s=>s.step(dt));raf=requestAnimationFrame(loop);}
+
+/* ---------- Simulation: Atomruempfe + Elektronen ---------- */
+function Gitter(svg,o){
+  const S=this;S.o=o;S.atome=[];S.el=[];S.drift=0;S.hitze=null;
+  const g0=el('g',{},svg);
+  if(o.wolke){S.wolke=el('rect',{x:o.wolke[0],y:o.wolke[1],width:o.wolke[2],height:o.wolke[3],rx:40,fill:'#FCEFD0',stroke:'#E9A91A','stroke-width':3,'stroke-dasharray':'10 8'},g0);}
+  const gE=el('g',{},svg),gA=el('g',{},svg);
+  o.atome.forEach(a=>{const g=el('g',{class:'atom'},gA);const c=el('circle',{cx:0,cy:0,r:a.r,fill:a.fill||'#E3F4DF',stroke:'#1d2b24','stroke-width':3},g);
+    const t=el('text',{x:0,y:a.r*.3,'text-anchor':'middle','font-family':'Arial,sans-serif','font-weight':'bold','font-size':a.fs||a.r*.62,fill:'#1d2b24'},g);t.textContent=a.label;
+    S.atome.push({x:a.x,y:a.y,x0:a.x,y0:a.y,r:a.r,g:g,c:c,dx:0,dy:0,rot:0,reihe:a.reihe,wackel:0});});
+  for(let i=0;i<(o.anzahl||0);i++){
+    let x,y,tries=0;do{x=rnd(o.raum[0]+10,o.raum[0]+o.raum[2]-10);y=rnd(o.raum[1]+10,o.raum[1]+o.raum[3]-10);tries++;}while(S.inAtom(x,y,12)&&tries<200);
+    const w=rnd(0,Math.PI*2),v=o.tempo||45;
+    const g=el('g',{},gE);const c=el('circle',{r:9,fill:'#E9A91A',stroke:'#1d2b24','stroke-width':2},g);el('line',{x1:-4.5,y1:0,x2:4.5,y2:0,stroke:'#1d2b24','stroke-width':2.2},g);
+    S.el.push({x:x,y:y,vx:Math.cos(w)*v,vy:Math.sin(w)*v,g:g,c:c});}
+  S.zeichne();
+}
+Gitter.prototype.inAtom=function(x,y,pad){return this.atome.some(a=>Math.hypot(x-(a.x+a.dx),y-(a.y+a.dy))<a.r+pad);};
+Gitter.prototype.zeichne=function(){
+  this.atome.forEach(a=>{const wx=a.wackel?rnd(-a.wackel,a.wackel):0,wy=a.wackel?rnd(-a.wackel,a.wackel):0;
+    a.g.setAttribute('transform','translate('+(a.x+a.dx+wx).toFixed(1)+','+(a.y+a.dy+wy).toFixed(1)+') rotate('+a.rot+')');});
+  this.el.forEach(e=>e.g.setAttribute('transform','translate('+e.x.toFixed(1)+','+e.y.toFixed(1)+')'));
+};
+Gitter.prototype.step=function(dt){
+  const r=this.o.raum,S=this;
+  S.el.forEach(e=>{
+    let f=1;if(S.hitze){f=1+2.4*S.hitze.T(e.x);}
+    let vx=e.vx*f+S.drift,vy=e.vy*f;
+    e.x+=vx*dt;e.y+=vy*dt;
+    if(e.y<r[1]+9){e.y=r[1]+9;e.vy=Math.abs(e.vy);}
+    if(e.y>r[1]+r[3]-9){e.y=r[1]+r[3]-9;e.vy=-Math.abs(e.vy);}
+    if(S.drift>0&&S.o.umlauf){if(e.x>r[0]+r[2]-6){e.x=r[0]+8;}}
+    else{if(e.x<r[0]+9){e.x=r[0]+9;e.vx=Math.abs(e.vx);}if(e.x>r[0]+r[2]-9){e.x=r[0]+r[2]-9;e.vx=-Math.abs(e.vx);}}
+    S.atome.forEach(a=>{const ax=a.x+a.dx,ay=a.y+a.dy,d=Math.hypot(e.x-ax,e.y-ay),m=a.r+10;
+      if(d<m&&d>0){const nx=(e.x-ax)/d,ny=(e.y-ay)/d;e.x=ax+nx*m;e.y=ay+ny*m;const p=e.vx*nx+e.vy*ny;if(p<0){e.vx-=2*p*nx;e.vy-=2*p*ny;}}});
+    if(Math.random()<.01){const w=Math.atan2(e.vy,e.vx)+rnd(-.8,.8),v=Math.hypot(e.vx,e.vy);e.vx=Math.cos(w)*v;e.vy=Math.sin(w)*v;}
+    if(S.hitze){const T=S.hitze.T(e.x);e.c.setAttribute('fill',mix('#E9A91A','#E8553D',T));}
+  });
+  if(S.hitze){S.hitze.step(dt);S.atome.forEach(a=>{const T=S.hitze.T(a.x);a.wackel=T*4;a.c.setAttribute('fill',mix('#E3F4DF','#FBC9BD',T));});}
+  S.zeichne();
+};
+function mix(a,b,t){t=Math.max(0,Math.min(1,t));const p=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16));const A=p(a),B=p(b);
+  return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')';}
+
+function gitterAtome(reihen,spalten,x0,y0,ab,r,label,salz){
+  const out=[];for(let i=0;i<reihen;i++)for(let j=0;j<spalten;j++){
+    if(salz){const na=(i+j)%2===0;out.push({x:x0+j*ab,y:y0+i*ab,r:na?24:33,label:na?'Na⁺':'Cl⁻',fill:na?'#E3F4DF':'#DDEFF8',fs:na?17:21,reihe:i});}
+    else out.push({x:x0+j*ab,y:y0+i*ab,r:r,label:label,reihe:i});}
+  return out;}
+
+function txt(svg,x,y,s,attr){const t=el('text',Object.assign({x:x,y:y,'font-family':'Arial,sans-serif','font-weight':'bold','font-size':22,fill:'#1d2b24'},attr||{}),svg);t.textContent=s;return t;}
+
+/* ---------- Buehnen ---------- */
+const BUEHNE={
+ aufbau(box){
+  const svg=el('svg',{viewBox:'0 0 900 420',role:'img','aria-label':'Metallgitter aus Magnesium mit Elektronengas'},box);
+  const G=new Gitter(svg,{wolke:[40,20,820,380],raum:[44,24,812,372],atome:gitterAtome(3,5,200,85,125,40,'Mg²⁺'),anzahl:30,tempo:38});
+  sims.push(G);
+  return {tipp(x,y){
+    const a=G.atome.find(a=>Math.hypot(x-a.x,y-a.y)<a.r+4);if(a)return {art:'rumpf',ziel:a.c};
+    let best=null,bd=30;G.el.forEach(e=>{const d=Math.hypot(x-e.x,y-e.y);if(d<bd){bd=d;best=e;}});
+    if(best)return {art:'el',ziel:best.c};return {art:'gas'};},svg:svg,G:G};
+ },
+ strom(box){
+  const svg=el('svg',{viewBox:'0 0 900 330',role:'img','aria-label':'Metalldraht zwischen Minuspol und Pluspol'},box);
+  el('rect',{x:10,y:70,width:70,height:190,rx:14,fill:'#DDEFF8',stroke:'#1d2b24','stroke-width':3},svg);txt(svg,45,180,'−',{'text-anchor':'middle','font-size':60});
+  el('rect',{x:820,y:70,width:70,height:190,rx:14,fill:'#FBE0DA',stroke:'#1d2b24','stroke-width':3},svg);txt(svg,855,182,'+',{'text-anchor':'middle','font-size':60});
+  txt(svg,45,290,'Minuspol',{'text-anchor':'middle','font-size':17});txt(svg,855,290,'Pluspol',{'text-anchor':'middle','font-size':17});
+  const lampe=el('circle',{cx:450,cy:34,r:20,fill:'#eee',stroke:'#1d2b24','stroke-width':3},svg);
+  el('path',{d:'M80 34 H430 M470 34 H820 M80 34 V70 M820 34 V70',fill:'none',stroke:'#1d2b24','stroke-width':3},svg);
+  const G=new Gitter(svg,{wolke:[90,80,720,180],raum:[90,84,720,172],atome:gitterAtome(2,7,150,128,100,32,'Mg²⁺'),anzahl:28,tempo:38,umlauf:true});
+  sims.push(G);
+  return {aktion(btn){const an=G.drift===0;G.drift=an?95:0;lampe.setAttribute('fill',an?'#FFE066':'#eee');btn.textContent=an?'Spannung aus':'Spannung anlegen';return an;},svg:svg};
+ },
+ hammer(box){
+  const svg=el('svg',{viewBox:'0 0 900 660',role:'img','aria-label':'Oben Metallgitter, unten Salzgitter, ein Hammerschlag verschiebt die obere Schicht'},box);
+  txt(svg,30,40,'Metall (Magnesium)',{'font-size':22});txt(svg,30,400,'Salz (Natriumchlorid)',{'font-size':22});
+  const M=new Gitter(svg,{wolke:[80,55,520,290],raum:[84,59,512,282],atome:gitterAtome(3,5,140,100,95,32,'Mg²⁺'),anzahl:30,tempo:38});
+  const Sz=new Gitter(svg,{atome:gitterAtome(3,5,160,470,80,0,'',true),anzahl:0,raum:[0,0,1,1]});
+  sims.push(M,Sz);
+  const gFx=el('g',{},svg);const lM=txt(svg,870,40,'',{'text-anchor':'end','font-size':26,fill:'#1E6B3E'});const lS=txt(svg,870,400,'',{'text-anchor':'end','font-size':26,fill:'#E8553D'});
+  let lauf=false,geschlagen=false;
+  function anim(dauer,f,fertig){const t0=performance.now();(function tick(t){const p=Math.min(1,(t-t0)/dauer);f(p);if(p<1)requestAnimationFrame(tick);else if(fertig)fertig();})(t0);}
+  const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+  function reset(){M.atome.forEach(a=>{a.dx=0;a.dy=0;a.rot=0});Sz.atome.forEach(a=>{a.dx=0;a.dy=0;a.rot=0});M.wolke.setAttribute('width',520);M.o.raum[2]=512;gFx.innerHTML='';lM.textContent='';lS.textContent='';geschlagen=false;}
+  return {aktion(btn){
+    if(lauf)return false;if(geschlagen){reset();btn.textContent='Hammerschlag';return false;}
+    lauf=true;
+    // Hammer
+    const ham=el('g',{},gFx);el('rect',{x:-70,y:-26,width:140,height:52,rx:10,fill:'#56645c',stroke:'#1d2b24','stroke-width':3},ham);el('rect',{x:-10,y:-130,width:20,height:110,rx:6,fill:'#b07a3c',stroke:'#1d2b24','stroke-width':3},ham);
+    anim(350,p=>ham.setAttribute('transform','translate('+(20+p*40)+','+(100)+') rotate('+(-90+p*20)+')'),()=>{
+      ham.remove();
+      anim(800,p=>{const e=ease(p);M.atome.forEach(a=>{if(a.reihe===0)a.dx=95*e});Sz.atome.forEach(a=>{if(a.reihe===0)a.dx=80*e});M.wolke.setAttribute('width',520+95*e);M.o.raum[2]=512+95*e;},()=>{
+        lM.textContent='bleibt ganz';
+        // Abstossung im Salz: gleiche Ladungen uebereinander
+        Sz.atome.filter(a=>a.reihe===0).forEach(a=>{const x=a.x+a.dx;if(x<=160+4*80){for(let k=0;k<3;k++)el('path',{d:'M'+(x-12+k*12)+' 514 l6 -7 l6 7 l6 -7',fill:'none',stroke:'#E8553D','stroke-width':3},gFx);}});
+        setTimeout(()=>{anim(700,p=>{const e=ease(p);Sz.atome.forEach(a=>{if(a.reihe===0){a.dy=-34*e;a.dx=80+50*e;a.rot=-10*e;}});},()=>{lS.textContent='zerbricht!';lauf=false;geschlagen=true;btn.textContent='Nochmal von vorn';});},500);
+      });
+    });
+    return true;},svg:svg};
+ },
+ waerme(box){
+  const svg=el('svg',{viewBox:'0 0 900 340',role:'img','aria-label':'Metallstab wird links erhitzt, rechts misst ein Thermometer'},box);
+  const flamme=el('g',{opacity:.2,transform:'translate(0,46)'},svg);el('path',{d:'M70 290 C40 250 60 230 70 200 C80 230 100 250 70 290Z',fill:'#E8553D',stroke:'#1d2b24','stroke-width':3},flamme);el('path',{d:'M70 285 C58 262 66 248 70 235 C74 248 82 262 70 285Z',fill:'#E9A91A'},flamme);
+  el('rect',{x:842,y:40,width:26,height:200,rx:13,fill:'#fff',stroke:'#1d2b24','stroke-width':3},svg);el('circle',{cx:855,cy:250,r:22,fill:'#E8553D',stroke:'#1d2b24','stroke-width':3},svg);
+  const saeule=el('rect',{x:849,y:230,width:12,height:10,rx:6,fill:'#E8553D'},svg);
+  const N=18,T=new Array(N).fill(0);let an=false;
+  const hz={T(x){const i=Math.max(0,Math.min(N-1,Math.floor((x-40)/(780/N))));return T[i];},
+    step(dt){for(let s=0;s<6;s++){if(an)T[0]=1;const n=T.slice();for(let i=0;i<N;i++){const l=T[Math.max(0,i-1)],r=T[Math.min(N-1,i+1)];n[i]=T[i]+dt/6*9*(l+r-2*T[i]);n[i]-=dt/6*.01*n[i];}for(let i=0;i<N;i++)T[i]=n[i];}
+      const hgt=10+180*Math.min(1,T[N-1]*1.25);saeule.setAttribute('y',240-hgt);saeule.setAttribute('height',hgt);}};
+  const G=new Gitter(svg,{wolke:[40,60,780,180],raum:[44,64,772,172],atome:gitterAtome(2,8,100,110,94,30,'Mg²⁺'),anzahl:32,tempo:30});
+  G.hitze=hz;sims.push(G);
+  return {aktion(btn){an=!an;flamme.setAttribute('opacity',an?1:.2);btn.textContent=an?'Flamme aus':'Erwärmen';return an;},svg:svg};
+ }
+};
+
+/* ---------- Aufgaben ---------- */
+function svgPunkt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+
+function zeigeStation(i){
+  cancelAnimationFrame(raf);sims=[];letzte=0;
+  zustand.s=i;speichern();leiste();
+  const st=ST[i],main=$('main');main.innerHTML='';
+  if(i>=ST.length)return zeigeEnde();
+  const k=h('section','karte');main.appendChild(k);
+  const kopf=h('div','kkopf');kopf.appendChild(h('div','nr','Station '+(i+1)+' von '+ST.length));kopf.appendChild(h('h2',null,st.titel+': '+st.kurz));kopf.appendChild(h('p',null,st.intro));k.appendChild(kopf);
+  const b=h('div','buehne');k.appendChild(b);const B=BUEHNE[st.buehne](b);
+  const steuer=h('div','steuer');let aktBtn=null;
+  const aktA=st.aufgaben.find(a=>a.typ==='aktion');
+  if(aktA){aktBtn=h('button','btn haupt',aktA.knopf);aktBtn.type='button';steuer.appendChild(aktBtn);k.appendChild(steuer);}
+  const box=h('div','aufgaben');k.appendChild(box);
+  const fuss=h('div','fuss');const weiter=h('button','btn weiter',i===ST.length-1?'Zum Abschluss':'Weiter zu Station '+(i+2));weiter.type='button';weiter.disabled=true;fuss.appendChild(weiter);k.appendChild(fuss);
+  weiter.onclick=()=>{if(!zustand.fertig.includes(i))zustand.fertig.push(i);speichern();zeigeStation(i+1);window.scrollTo({top:0,behavior:'smooth'});};
+  let aktuell=0;const karten=[];
+  st.aufgaben.forEach((a,j)=>{const d=h('div','aufgabe zu');const fr=h('p','fr');const n=h('span','n',String(j+1));fr.appendChild(n);fr.appendChild(h('span',null,a.frage));d.appendChild(fr);
+    const fb=h('p','fb');const vs=h('div','versuche');
+    if(a.typ==='mc'){const opts=h('div','opts');let fehler=0;const btns=[];
+      a.optionen.forEach(o=>{const ob=h('button','opt',o[0]);ob.type='button';btns.push(ob);opts.appendChild(ob);
+        ob.onclick=()=>{if(d.classList.contains('ok'))return;
+          if(o[1]){ob.classList.add('richtig');fb.className='fb gut';fb.textContent=o[2];geloest(j);}
+          else{ob.classList.add('falsch');ob.disabled=true;fehler++;fb.className='fb schlecht';fb.textContent=o[2];
+            if(fehler>=3||btns.filter(x=>!x.disabled).length===1){const r=a.optionen.findIndex(x=>x[1]);btns[r].classList.add('richtig');fb.className='fb loes';fb.textContent='Lösung: '+a.optionen[r][0]+' '+a.optionen[r][2];geloest(j);}
+            else vs.textContent='Noch '+(3-fehler)+' Versuch'+(3-fehler===1?'':'e')+'.';}};});
+      d.appendChild(opts);}
+    d.appendChild(fb);d.appendChild(vs);box.appendChild(d);karten.push({d:d,fb:fb,vs:vs,a:a,fehler:0});});
+  function oeffne(j){karten.forEach((c,m)=>c.d.classList.toggle('zu',m>j&&!c.d.classList.contains('ok')));}
+  function geloest(j){karten[j].d.classList.add('ok');karten[j].vs.textContent='';aktuell=j+1;
+    if(aktuell>=karten.length){weiter.disabled=false;weiter.classList.add('flash');}else{oeffne(aktuell);karten[aktuell].d.scrollIntoView({behavior:'smooth',block:'nearest'});}}
+  oeffne(0);
+  if(aktBtn)aktBtn.onclick=()=>{const r=B.aktion(aktBtn);const c=karten[aktuell];if(c&&c.a.typ==='aktion'&&r){c.fb.className='fb gut';c.fb.textContent='Gut beobachtet. Jetzt die Frage darunter.';geloest(aktuell);}};
+  if(B.tipp){B.svg.addEventListener('pointerdown',ev=>{const c=karten[aktuell];if(!c||c.a.typ!=='tipp')return;const p=svgPunkt(B.svg,ev);const t=B.tipp(p.x,p.y);
+    if(t.art===c.a.ziel){t.ziel.setAttribute('stroke','#1E6B3E');t.ziel.setAttribute('stroke-width',6);c.fb.className='fb gut';c.fb.textContent=c.a.ok;geloest(aktuell);}
+    else{c.fehler++;c.fb.className='fb schlecht';c.fb.textContent=c.a.falsch[t.art]||'Versuch es nochmal.';
+      if(c.fehler>=3){c.fb.className='fb loes';c.fb.textContent='Lösung: '+c.a.ok+(c.a.ziel==='rumpf'?' (Ein großer Kreis ist jetzt grün markiert.)':' (Ein Elektron ist jetzt grün markiert.)');
+        const z=c.a.ziel==='rumpf'?B.G.atome[7].c:B.G.el[0].c;z.setAttribute('stroke','#1E6B3E');z.setAttribute('stroke-width',6);geloest(aktuell);}
+      else c.vs.textContent='Noch '+(3-c.fehler)+' Versuch'+(3-c.fehler===1?'':'e')+'.';}});}
+  raf=requestAnimationFrame(loop);
+}
+function zeigeEnde(){
+  const main=$('main');main.innerHTML='';const k=h('section','karte');main.appendChild(k);
+  const e=h('div','ende');k.appendChild(e);e.appendChild(h('h2',null,'Geschafft!'));e.appendChild(h('p',null,'Das habt ihr im Labor herausgefunden:'));
+  const ol=h('ol');MERK.forEach(m=>ol.appendChild(h('li',null,m)));e.appendChild(ol);
+  const a=h('div','auftrag');a.innerHTML='<b>Jetzt schriftlich:</b> Arbeitsblatt, Aufgabe 4. Fertig? Dann Aufgabe 5 und die Nuss.';e.appendChild(a);
+  const r=h('button','btn','Labor nochmal von vorn');r.type='button';r.onclick=()=>{zustand={s:0,fertig:[]};speichern();zeigeStation(0);};e.appendChild(r);
+  zustand.s=ST.length;speichern();leiste();
+}
+function leiste(){const l=$('.schritte');l.innerHTML='';ST.forEach((s,i)=>{const b=h('button','schritt',(i+1)+' '+s.titel);b.type='button';
+  if(zustand.fertig.includes(i))b.classList.add('fertig');if(i===zustand.s)b.classList.add('akt');
+  b.disabled=!(zustand.fertig.includes(i)||i===zustand.s||zustand.fertig.includes(i-1));b.onclick=()=>zeigeStation(i);l.appendChild(b);});}
+zeigeStation(Math.min(zustand.s,ST.length));
+</script>
+</body></html>
