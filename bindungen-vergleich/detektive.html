@@ -81,7 +81,7 @@ function zeigeStation(i){
   const kk=h('div','kkopf');kk.appendChild(h('div','nr','Fall '+(i+1)+' von '+FAELLE.length));const sk=h('div','stoffkopf');sk.appendChild(h('div','lupe',F.name.slice(-1)));
   const t=h('div');t.appendChild(h('h2',null,F.name));t.appendChild(h('p',null,'Lest die Hinweise. Welche Bindung steckt in diesem Stoff?'));sk.appendChild(t);kk.appendChild(sk);k.appendChild(kk);
   const fall=h('div','fall');k.appendChild(fall);
-  const ch=h('div','chips');F.hinweise.forEach(x=>{const c=h('button','chip',x[0]);c.type='button';c.disabled=true;ch.appendChild(c);});fall.appendChild(ch);
+  const ch=h('div','chips');for(let i=F.hinweise.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[F.hinweise[i],F.hinweise[k]]=[F.hinweise[k],F.hinweise[i]];}F.hinweise.forEach(x=>{const c=h('button','chip',x[0]);c.type='button';c.disabled=true;ch.appendChild(c);});fall.appendChild(ch);
   const auf=h('div','aufgaben');k.appendChild(auf);
   const a1=h('div','aufgabe');a1.innerHTML='<p class="fr"><span class="n">1</span><span>Welche Bindung steckt in '+F.name+'?</span></p>';
   const ar=h('div','arten');a1.appendChild(ar);const fb1=h('p','fb');a1.appendChild(fb1);const v1=h('p','versuche');a1.appendChild(v1);auf.appendChild(a1);

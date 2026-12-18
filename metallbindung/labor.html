@@ -205,11 +205,12 @@ function zeigeStation(i){
   st.aufgaben.forEach((a,j)=>{const d=h('div','aufgabe zu');const fr=h('p','fr');const n=h('span','n',String(j+1));fr.appendChild(n);fr.appendChild(h('span',null,a.frage));d.appendChild(fr);
     const fb=h('p','fb');const vs=h('div','versuche');
     if(a.typ==='mc'){const opts=h('div','opts');let fehler=0;const btns=[];
-      a.optionen.forEach(o=>{const ob=h('button','opt',o[0]);ob.type='button';btns.push(ob);opts.appendChild(ob);
+      const mix=a.optionen.slice();for(let i=mix.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[mix[i],mix[k]]=[mix[k],mix[i]];}
+      mix.forEach(o=>{const ob=h('button','opt',o[0]);ob.type='button';btns.push(ob);opts.appendChild(ob);
         ob.onclick=()=>{if(d.classList.contains('ok'))return;
           if(o[1]){ob.classList.add('richtig');fb.className='fb gut';fb.textContent=o[2];geloest(j);}
           else{ob.classList.add('falsch');ob.disabled=true;fehler++;fb.className='fb schlecht';fb.textContent=o[2];
-            if(fehler>=3||btns.filter(x=>!x.disabled).length===1){const r=a.optionen.findIndex(x=>x[1]);btns[r].classList.add('richtig');fb.className='fb loes';fb.textContent='Lösung: '+a.optionen[r][0]+' '+a.optionen[r][2];geloest(j);}
+            if(fehler>=3||btns.filter(x=>!x.disabled).length===1){const r=mix.findIndex(x=>x[1]);btns[r].classList.add('richtig');fb.className='fb loes';fb.textContent='Lösung: '+mix[r][0]+' '+mix[r][2];geloest(j);}
             else vs.textContent='Noch '+(3-fehler)+' Versuch'+(3-fehler===1?'':'e')+'.';}};});
       d.appendChild(opts);}
     d.appendChild(fb);d.appendChild(vs);box.appendChild(d);karten.push({d:d,fb:fb,vs:vs,a:a,fehler:0});});
